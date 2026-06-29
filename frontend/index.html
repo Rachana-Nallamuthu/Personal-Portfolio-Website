@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praveena B - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #6366f1; --dark: #0f172a; --text: #1e293b; --muted: #64748b; --light: #f8fafc; --border: #e2e8f0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--light); }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(15,23,42,0.95); backdrop-filter: blur(10px); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: #cbd5e1; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero */
+    #hero { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+    .hero-content { max-width: 700px; }
+    .hero-badge { display: inline-block; background: rgba(99,102,241,0.2); color: var(--primary); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; border: 1px solid rgba(99,102,241,0.3); }
+    .hero-title { font-size: 3.5rem; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 1rem; }
+    .hero-title span { color: var(--primary); }
+    .hero-subtitle { color: #94a3b8; font-size: 1.2rem; margin-bottom: 2rem; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn { padding: 0.7rem 1.8rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none; transition: all 0.2s; display: inline-block; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #4f46e5; transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 2px solid #475569; color: #cbd5e1; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Sections */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-title { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 3rem; }
+    .divider { width: 50px; height: 4px; background: var(--primary); margin: 0.8rem auto 1.5rem; border-radius: 2px; }
+
+    /* About */
+    #about { background: white; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-img { width: 100%; height: 350px; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 6rem; }
+    .about-text h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag { background: #ede9fe; color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+    /* Projects */
+    #projects { background: var(--light); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card { background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .project-img { height: 160px; background: linear-gradient(135deg, #6366f1, #8b5cf6); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .project-body { padding: 1.2rem; }
+    .project-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 1rem; }
+    .project-tag { background: #f1f5f9; color: #475569; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; }
+    .project-links { display: flex; gap: 0.8rem; }
+    .project-link { color: var(--primary); font-size: 0.85rem; font-weight: 600; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* Contact */
+    #contact { background: white; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; color: var(--muted); }
+    .contact-form .form-group { margin-bottom: 1rem; }
+    .contact-form label { display: block; font-weight: 500; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary); }
+    .success-msg { background: #d1fae5; color: #059669; padding: 0.8rem 1rem; border-radius: 8px; margin-top: 1rem; display: none; }
+
+    /* Footer */
+    footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 2rem; }
+    footer a { color: var(--primary); }
+
+    /* Loading */
+    .loading { text-align: center; color: var(--muted); padding: 2rem; }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PB.</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">👋 Available for opportunities</div>
+    <h1 class="hero-title">Hi, I'm <span>Praveena B</span><br/>Full-Stack Developer</h1>
+    <p class="hero-subtitle">I build modern web applications using React, Node.js, and MongoDB. Passionate about clean code and great user experiences.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <h2 class="section-title">About Me</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Get to know me and my skills</p>
+    <div class="about-grid">
+      <div class="about-img">👩‍💻</div>
+      <div class="about-text">
+        <h3>Full-Stack Web Developer</h3>
+        <p>I'm a passionate full-stack developer with experience building scalable web applications. I love turning ideas into reality through clean, efficient code and intuitive user interfaces.</p>
+        <p>Currently exploring the latest web technologies and building projects that solve real-world problems.</p>
+        <div class="skills">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Git/GitHub</span>
+          <span class="skill-tag">JWT Auth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-inner">
+    <h2 class="section-title">My Projects</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Things I've built</p>
+    <div class="projects-grid" id="projects-container">
+      <div class="loading">Loading projects...</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Let's work together</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Talk</h3>
+        <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+        <div class="contact-item">📧 praveena@example.com</div>
+        <div class="contact-item">📍 Chennai, Tamil Nadu, India</div>
+        <div class="contact-item">🐙 <a href="https://github.com/praveena-Boopathi" style="color: var(--primary)">github.com/praveena-Boopathi</a></div>
+      </div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="cName" required placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="cEmail" required placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="cMessage" rows="5" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
+          <div class="success-msg" id="successMsg">✓ Message sent successfully!</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with ❤️ by <a href="#">Praveena B</a> · <a href="https://github.com/praveena-Boopathi">GitHub</a></p>
+</footer>
+
+<script>
+  const API_URL = 'https://personal-portfolio-api.onrender.com';
+
+  // Load projects
+  async function loadProjects() {
+    try {
+      const res = await fetch(`${API_URL}/api/projects`);
+      const projects = await res.json();
+      const container = document.getElementById('projects-container');
+      if (!projects.length) {
+        container.innerHTML = '<p class="loading">No projects yet.</p>';
+        return;
+      }
+      container.innerHTML = projects.map(p => `
+        <div class="project-card">
+          <div class="project-img">${['💻','🛒','📝','✅','🌐'][Math.floor(Math.random()*5)]}</div>
+          <div class="project-body">
+            <div class="project-title">${p.title}</div>
+            <div class="project-desc">${p.description}</div>
+            <div class="project-tags">${(p.techStack||[]).map(t=>`<span class="project-tag">${t}</span>`).join('')}</div>
+            <div class="project-links">
+              ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" class="project-link">GitHub →</a>` : ''}
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" class="project-link">Live →</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch {
+      document.getElementById('projects-container').innerHTML = '<p class="loading">Could not load projects.</p>';
+    }
+  }
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('cName').value,
+          email: document.getElementById('cEmail').value,
+          message: document.getElementById('cMessage').value
+        })
+      });
+      document.getElementById('successMsg').style.display = 'block';
+      e.target.reset();
+    } catch { alert('Failed to send message.'); }
+    finally { btn.textContent = 'Send Message'; btn.disabled = false; }
+  });
+
+  loadProjects();
+</script>
+</body>
+</html>
